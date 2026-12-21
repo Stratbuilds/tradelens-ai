@@ -7,9 +7,7 @@ the strict teacher: it records every paper trade with its reason, tags the setup
 and the market regime, backtests the rules with real costs, and produces a
 plain-English coach report backed by the trader's own numbers.
 
-> Status: building in public, one piece per day, 22 Dec 2026 – 10 Jan 2027.
-> Not investment advice. No real-money trading, no buy/sell tips, no
-> prediction claims.
+
 
 ## What it will do
 
@@ -24,10 +22,6 @@ plain-English coach report backed by the trader's own numbers.
 5. **Coach report** — weekly plain-English report; every claim traceable to
    computed numbers.
 
-## Roadmap
-
-See [docs/roadmap.md](docs/roadmap.md) for the day-by-day build plan and
-[docs/blueprint.md](docs/blueprint.md) for the design.
 
 ## Honest limitations
 
