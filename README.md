@@ -24,6 +24,20 @@ plain-English coach report backed by the trader's own numbers.
 5. **Coach report** — weekly plain-English report; every claim traceable to
    computed numbers.
 
+## Built so far
+
+- **Day 1 (21 Dec):** repo scaffold, blueprint, roadmap.
+- **Day 2 (22 Dec):** trade journal data model (`src/journal.py`) with strict
+  validation — no plain-words reason, no trade; stop/target must sit on the
+  correct side of entry; moved stops stay visible. Includes 12 labelled
+  sample paper trades (`data/sample_paper_trades.csv`, invented for testing,
+  not real trades) and unit tests. Schema: [docs/journal-schema.md](docs/journal-schema.md).
+
+```bash
+python -m src.journal data/sample_paper_trades.csv   # validate + summarise
+python -m unittest discover -s tests                 # run tests
+```
+
 ## Roadmap
 
 See [docs/roadmap.md](docs/roadmap.md) for the day-by-day build plan and

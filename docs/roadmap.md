@@ -1,7 +1,7 @@
 # Roadmap — daily build, 22 Dec 2026 to 10 Jan 2027
 
 - [x] Day 1 (21 Dec, early): repo scaffold, README, blueprint, roadmap
-- [ ] Day 2: trade journal data model + labelled sample trades + validation
+- [x] Day 2 (22 Dec): trade journal data model + labelled sample trades + validation
 - [ ] Day 3: NSE price data pipeline + source manifest
 - [ ] Day 4: market context tagger (Nifty trend + India VIX)
 - [ ] Day 5: indicators module with tests

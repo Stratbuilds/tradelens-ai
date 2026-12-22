@@ -1,0 +1,13 @@
+trade_id,symbol,exchange,direction,entry_date,entry_price,quantity,stop_loss,target,setup_type,reason,exit_date,exit_price,exit_reason,original_stop_loss,stop_moved,notes,tags,is_sample
+S001,RELIANCE,NSE,LONG,2026-11-02,2480,10,2420,2600,breakout,Price closed above recent resistance with strong volume,2026-11-09,2595,target,2420,false,Sample trade for software testing,sample;breakout,true
+S002,TCS,NSE,LONG,2026-11-03,4120,5,4020,4320,pullback,Pullback to rising average after strong uptrend,2026-11-06,4018,stop_loss,4020,false,Sample trade for software testing,sample;pullback,true
+S003,INFY,NSE,LONG,2026-11-04,1520,20,1480,1600,momentum,Steady higher highs with improving relative strength,2026-11-11,1588,manual,1480,false,Sample trade for software testing,sample;momentum,true
+S004,HDFCBANK,NSE,LONG,2026-11-05,1685,15,1645,1765,breakout,Breakout attempt above previous swing high,2026-11-12,1648,stop_loss,1645,false,Sample trade for software testing,sample;breakout,true
+S005,SBIN,NSE,LONG,2026-11-06,812,30,788,860,momentum,Momentum continuation after sector strength appeared,2026-11-13,855,target,788,false,Sample trade for software testing,sample;momentum,true
+S006,ITC,NSE,SHORT,2026-11-09,512,40,526,484,mean_reversion,Extended far above average and momentum faded,2026-11-12,490,manual,526,false,Sample trade for software testing,sample;mean_reversion,true
+S007,LT,NSE,LONG,2026-11-10,3540,4,3450,3720,pullback,Pullback toward support inside longer uptrend,2026-11-17,3462,stop_loss,3470,true,Sample: stop was widened after entry,sample;pullback;stop_moved,true
+S008,ICICIBANK,NSE,LONG,2026-11-11,1248,12,1218,1308,breakout,Range breakout with expanding daily volume,2026-11-18,1305,target,1218,false,Sample trade for software testing,sample;breakout,true
+S009,BHARTIARTL,NSE,LONG,2026-11-12,1620,8,1575,1710,news_based,Positive news flow with price holding gains,2026-11-16,1582,stop_loss,1575,false,Sample trade for software testing,sample;news_based,true
+S010,AXISBANK,NSE,SHORT,2026-11-13,1165,10,1195,1105,momentum,Weak bounce below falling short term average,2026-11-19,1192,stop_loss,1195,false,Sample trade for software testing,sample;momentum,true
+S011,KOTAKBANK,NSE,LONG,2026-11-16,1785,6,1740,1875,pullback,Orderly pullback near prior breakout level,,,,1740,false,Sample open trade for software testing,sample;pullback,true
+S012,HINDUNILVR,NSE,LONG,2026-11-17,2410,5,2355,2520,mean_reversion,Oversold bounce attempt near long term support,,,,2355,false,Sample open trade for software testing,sample;mean_reversion,true
