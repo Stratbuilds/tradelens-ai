@@ -2,7 +2,7 @@
 
 - [x] Day 1 (21 Dec, early): repo scaffold, README, blueprint, roadmap
 - [x] Day 2 (22 Dec): trade journal data model + labelled sample trades + validation
-- [ ] Day 3: NSE price data pipeline + source manifest
+- [x] Day 3 (23 Dec): NSE price data pipeline + source manifest
 - [ ] Day 4: market context tagger (Nifty trend + India VIX)
 - [ ] Day 5: indicators module with tests
 - [ ] Day 6: AI setup classifier (structured output, rule-based v0)

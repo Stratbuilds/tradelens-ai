@@ -3,3 +3,4 @@ __pycache__/
 .venv/
 data/raw/
 *.muse-github-snapshot-sync.json
+data/processed/

@@ -33,8 +33,18 @@ plain-English coach report backed by the trader's own numbers.
   sample paper trades (`data/sample_paper_trades.csv`, invented for testing,
   not real trades) and unit tests. Schema: [docs/journal-schema.md](docs/journal-schema.md).
 
+- **Day 3 (23 Dec):** NSE price data pipeline (`src/prices.py`) for a
+  20-symbol liquid large-cap universe (`data/universe.csv`). It ingests
+  bhavcopy files downloaded **manually** from NSE (UDiFF, legacy and full
+  layouts), validates every bar, and writes a source manifest with SHA-256
+  hashes, row counts and coverage gaps. No automated scraping and no real
+  price history in this repo — NSE's terms prohibit both; raw files stay
+  local in `data/raw/`. Prices are unadjusted (splits/dividends not
+  applied). Details: [docs/price-data.md](docs/price-data.md).
+
 ```bash
 python -m src.journal data/sample_paper_trades.csv   # validate + summarise
+python -m src.prices ingest data/sample_bhavcopy_udiff.csv --sample  # sample only
 python -m unittest discover -s tests                 # run tests
 ```
 
