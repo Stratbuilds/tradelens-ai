@@ -5,7 +5,7 @@
 - [x] Day 3 (23 Dec): NSE price data pipeline + source manifest
 - [x] Day 4 (24 Dec): market context tagger (Nifty trend + India VIX, prior-close/no-lookahead)
 - [x] Day 5 (25 Dec): indicators module (EMA/RSI/ATR/volume, no-lookahead, blank warm-up) with tests
-- [ ] Day 6: AI setup classifier (structured output, rule-based v0)
+- [x] Day 6 (26 Dec): AI setup classifier (structured output, rule-based v0, LLM-ready interface)
 - [ ] Day 7: risk-rule checker (INR position sizing)
 - [ ] Day 8: backtest engine with brokerage + slippage
 - [ ] Day 9: walk-forward + overfitting honesty checks

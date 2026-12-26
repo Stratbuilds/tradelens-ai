@@ -59,11 +59,21 @@ plain-English coach report backed by the trader's own numbers.
   the past; they are not signals or predictions. Details:
   [docs/indicators.md](docs/indicators.md).
 
+- **Day 6 (26 Dec):** setup classifier (`src/classifier.py`) — structured
+  output (classified setup, agreement with the stated setup, evidence
+  list, risk flags) from a deterministic rule-based v0: phrase scoring
+  over the trader's reason plus fixed thresholds over optional
+  pre-entry indicator/context features. Tied or missing evidence stays
+  `unknown` instead of guessing. LLM-ready interface included (schema-
+  bound prompt + strict output validator); no LLM is called and no
+  accuracy is claimed. Details: [docs/classifier.md](docs/classifier.md).
+
 ```bash
 python -m src.journal data/sample_paper_trades.csv   # validate + summarise
 python -m src.prices ingest data/sample_bhavcopy_udiff.csv --sample  # sample only
 python -m src.market_context data/sample_market_context.csv --journal data/sample_paper_trades.csv
 python -m src.indicators data/sample_prices_tidy.csv --symbol DEMO  # sample only
+python -m src.classifier data/sample_paper_trades.csv  # setup labels + risk flags
 python -m unittest discover -s tests                 # run tests
 ```
 
