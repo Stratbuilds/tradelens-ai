@@ -42,9 +42,28 @@ plain-English coach report backed by the trader's own numbers.
   local in `data/raw/`. Prices are unadjusted (splits/dividends not
   applied). Details: [docs/price-data.md](docs/price-data.md).
 
+- **Day 4 (24 Dec):** market context tagger (`src/market_context.py`) —
+  stamps each trade with the Nifty trend (20-day vs 50-day average) and
+  India VIX band known **before entry** (prior close only, so no
+  lookahead leaks into later claims). Needs 50 observations or it says
+  `insufficient_history` instead of guessing. Includes 75 invented sample
+  index rows (`data/sample_market_context.csv`, labelled sample). Details:
+  [docs/market-context.md](docs/market-context.md).
+
+- **Day 5 (25 Dec):** indicators module (`src/indicators.py`) — EMA20/50,
+  Wilder RSI14, Wilder ATR14 (+ ATR as % of price) and relative volume vs
+  the prior 20 days, all end-of-day with no lookahead (proven by a
+  prefix-invariance test) and blank warm-up values instead of guesses.
+  Includes 60 invented sample bars for a fictional `DEMO` symbol
+  (`data/sample_prices_tidy.csv`, labelled sample). Indicators describe
+  the past; they are not signals or predictions. Details:
+  [docs/indicators.md](docs/indicators.md).
+
 ```bash
 python -m src.journal data/sample_paper_trades.csv   # validate + summarise
 python -m src.prices ingest data/sample_bhavcopy_udiff.csv --sample  # sample only
+python -m src.market_context data/sample_market_context.csv --journal data/sample_paper_trades.csv
+python -m src.indicators data/sample_prices_tidy.csv --symbol DEMO  # sample only
 python -m unittest discover -s tests                 # run tests
 ```
 
