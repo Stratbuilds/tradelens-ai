@@ -6,9 +6,9 @@
 - [x] Day 4 (24 Dec): market context tagger (Nifty trend + India VIX, prior-close/no-lookahead)
 - [x] Day 5 (25 Dec): indicators module (EMA/RSI/ATR/volume, no-lookahead, blank warm-up) with tests
 - [x] Day 6 (26 Dec): AI setup classifier (structured output, rule-based v0, LLM-ready interface)
-- [ ] Day 7: risk-rule checker (INR position sizing)
-- [ ] Day 8: backtest engine with brokerage + slippage
-- [ ] Day 9: walk-forward + overfitting honesty checks
+- [x] Day 7 (27 Dec): risk-rule checker (INR position sizing, per-trade + portfolio rules)
+- [x] Day 8 (28 Dec): backtest engine v1 (EMA crossover, next-open fills, brokerage + slippage, equity curve)
+- [x] Day 9 (29 Dec): walk-forward + overfitting honesty checks (split, folds, concentration, sensitivity)
 - [ ] Day 10: performance analytics by setup and market context
 - [ ] Day 11: journal behaviour-pattern analytics
 - [ ] Day 12: AI coach report generator

@@ -68,12 +68,45 @@ plain-English coach report backed by the trader's own numbers.
   bound prompt + strict output validator); no LLM is called and no
   accuracy is claimed. Details: [docs/classifier.md](docs/classifier.md).
 
+- **Day 7 (27 Dec):** risk-rule checker (`src/risk.py`) — INR position
+  sizing from a stated paper capital (risk budget + position cap,
+  quantity always rounded down so neither limit is exceeded), per-trade
+  rule audits (risk % of capital, position %, reward:risk, stop
+  distance, stop widened after entry) and portfolio checks (total open
+  risk, single-symbol exposure, daily risk). Defaults are a-priori rules
+  of thumb, not fitted or personalised advice; a stop-loss does not
+  guarantee the exit price. Details: [docs/risk-rules.md](docs/risk-rules.md).
+
+- **Day 8 (28 Dec):** backtest engine v1 (`src/backtest.py`) — EMA-crossover
+  replay for one symbol, long only, with the honesty mechanics built in:
+  close-based signals fill at the *next* open (no lookahead), brokerage +
+  other charges + adverse slippage on every fill, stop-before-target when
+  one daily bar touches both, gap-through-stop fills at the open, and
+  end-of-data force-close with costs. No parameter optimisation (Day 9
+  adds walk-forward/overfitting checks); cost defaults are illustrative
+  assumptions, not broker quotes. Details: [docs/backtest.md](docs/backtest.md).
+
+- **Day 9 (29 Dec):** backtest honesty checks (`src/honesty.py`) — the
+  strict teacher for Day 8: chronological in/out-of-sample split (never
+  shuffled), walk-forward folds with the same stated config, trade-count
+  and single-trade-concentration warnings, Wilson interval for win rate
+  and an expectancy interval that must exclude zero before "profitable"
+  is believed, and parameter sensitivity reported whole (every nearby
+  EMA pair, no winner picked — a narrow profitable peak is an
+  overfitting red flag). Verdict capped at `moderate` evidence; on the
+  invented DEMO sample it correctly returns `insufficient`. Details:
+  [docs/honesty-checks.md](docs/honesty-checks.md).
+
 ```bash
 python -m src.journal data/sample_paper_trades.csv   # validate + summarise
 python -m src.prices ingest data/sample_bhavcopy_udiff.csv --sample  # sample only
 python -m src.market_context data/sample_market_context.csv --journal data/sample_paper_trades.csv
 python -m src.indicators data/sample_prices_tidy.csv --symbol DEMO  # sample only
 python -m src.classifier data/sample_paper_trades.csv  # setup labels + risk flags
+python -m src.risk data/sample_paper_trades.csv --capital 100000  # INR risk rules
+python -m src.risk --size --capital 100000 --entry 500 --stop 480  # position sizing
+python -m src.backtest data/sample_prices_tidy.csv --symbol DEMO --fast 5 --slow 20  # sample only
+python -m src.honesty data/sample_prices_tidy.csv --symbol DEMO --fast 5 --slow 20  # sample only
 python -m unittest discover -s tests                 # run tests
 ```
 
